@@ -1,0 +1,36 @@
+/**
+ * 星露农场 - 钓鱼页面样式
+ */
+
+.fishing-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #3498db;
+}
+
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.message {
+  font-size: 28rpx;
+  color: #ecf0f1;
+}

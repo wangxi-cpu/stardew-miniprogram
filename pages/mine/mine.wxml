@@ -1,0 +1,11 @@
+<!--
+  星露农场 - 矿洞页面（占位）
+-->
+
+<view class="mine-container">
+  <view class="coming-soon">
+    <text class="icon">⛏️</text>
+    <text class="title">{{title}}</text>
+    <text class="message">{{message}}</text>
+  </view>
+</view>

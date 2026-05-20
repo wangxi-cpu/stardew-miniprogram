@@ -1,0 +1,143 @@
+<!--
+  星露农场 - 社交页面
+-->
+
+<view class="social-container">
+  <!-- 顶部栏 -->
+  <view class="header">
+    <text class="header-title">村民</text>
+    <text class="header-subtitle">与村民建立友谊</text>
+  </view>
+
+  <!-- 村民列表 -->
+  <view class="villagers-list">
+    <view 
+      wx:for="{{villagers}}" 
+      wx:key="id"
+      class="villager-item"
+      data-id="{{item.id}}"
+      bindtap="selectVillager"
+    >
+      <!-- 头像 -->
+      <image 
+        class="villager-avatar" 
+        src="{{item.avatar}}" 
+        mode="aspectFit"
+      ></image>
+      
+      <!-- 信息 -->
+      <view class="villager-info">
+        <text class="villager-name">{{item.name}}</text>
+        <text class="villager-location">{{item.location}}</text>
+        
+        <!-- 好感度 -->
+        <view class="hearts-container">
+          <view 
+            wx:for="{{10}}" 
+            wx:for-item="heartIndex"
+            wx:key="heartIndex"
+            class="heart {{heartIndex < item.hearts ? 'filled' : 'empty'}}"
+          >
+            <text>❤️</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 箭头 -->
+      <text class="villager-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 村民详情面板 -->
+  <view class="villager-detail {{showVillagerDetail ? 'show' : ''}}" wx:if="{{selectedVillager}}">
+    <view class="detail-overlay" bindtap="closeVillagerDetail"></view>
+    
+    <view class="detail-content">
+      <!-- 头部 -->
+      <view class="detail-header">
+        <image 
+          class="detail-avatar" 
+          src="{{selectedVillager.avatar}}" 
+          mode="aspectFit"
+        ></image>
+        <view class="detail-info">
+          <text class="detail-name">{{selectedVillager.name}}</text>
+          <text class="detail-location">{{selectedVillager.location}}</text>
+          
+          <!-- 好感度条 -->
+          <view class="hearts-bar">
+            <view 
+              wx:for="{{10}}" 
+              wx:for-item="heartIndex"
+              wx:key="heartIndex"
+              class="heart {{heartIndex < selectedVillager.hearts ? 'filled' : 'empty'}}"
+            >
+              <text>❤️</text>
+            </view>
+            <text class="hearts-text">{{selectedVillager.hearts}}/{{selectedVillager.maxHearts}}</text>
+          </view>
+        </view>
+        <button class="close-btn" bindtap="closeVillagerDetail">×</button>
+      </view>
+      
+      <!-- 描述 -->
+      <view class="detail-description">
+        <text>{{selectedVillager.description}}</text>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="detail-actions">
+        <button class="action-btn talk-btn" bindtap="talkToVillager">
+          <text>💬 对话</text>
+        </button>
+        <button class="action-btn gift-btn" bindtap="showGiftPanel">
+          <text>🎁 送礼</text>
+        </button>
+        <button class="action-btn info-btn" bindtap="showVillagerPreferences">
+          <text>ℹ️ 喜好</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 送礼面板 -->
+  <view class="gift-panel {{showGiftPanel ? 'show' : ''}}" wx:if="{{selectedVillager}}">
+    <view class="gift-overlay" bindtap="hideGiftPanel"></view>
+    
+    <view class="gift-content">
+      <view class="gift-header">
+        <text class="gift-title">送给{{selectedVillager.name}}</text>
+        <button class="close-btn" bindtap="hideGiftPanel">×</button>
+      </view>
+      
+      <view class="gift-grid">
+        <view 
+          wx:for="{{giftInventory}}" 
+          wx:key="id"
+          class="gift-item"
+          data-id="{{item.id}}"
+          bindtap="selectGift"
+        >
+          <image 
+            class="gift-icon" 
+            src="/assets/images/items/{{item.id}}.png" 
+            mode="aspectFit"
+          ></image>
+          <text class="gift-name">{{item.name}}</text>
+          <text class="gift-count">x{{item.quantity}}</text>
+        </view>
+      </view>
+      
+      <view class="gift-empty" wx:if="{{giftInventory.length === 0}}">
+        <text>没有可以送的礼物</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{villagers.length === 0}}">
+    <image class="empty-icon" src="/assets/images/icons/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">还没有认识任何村民</text>
+    <text class="empty-hint">去镇上和大家打个招呼吧！</text>
+  </view>
+</view>

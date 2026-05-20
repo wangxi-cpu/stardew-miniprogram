@@ -1,0 +1,248 @@
+/**
+ * 星露农场 - 设置页面样式
+ */
+
+.settings-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+/* 顶部栏 */
+.header {
+  background-color: #2c3e50;
+  padding: 30rpx;
+  color: white;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 区块标题 */
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #666;
+  padding: 20rpx 30rpx 10rpx;
+}
+
+/* 游戏统计 */
+.stats-section {
+  background-color: white;
+  margin-bottom: 20rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  padding: 20rpx 30rpx 30rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #666;
+}
+
+/* 设置列表 */
+.settings-section {
+  background-color: white;
+  margin-bottom: 20rpx;
+}
+
+.settings-list {
+  padding: 0 30rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.setting-icon {
+  font-size: 36rpx;
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.setting-description {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.setting-toggle {
+  width: 80rpx;
+  height: 44rpx;
+  background-color: #ddd;
+  border-radius: 22rpx;
+  padding: 4rpx;
+  transition: background-color 0.3s ease;
+}
+
+.setting-toggle.active {
+  background-color: #27ae60;
+}
+
+.toggle-dot {
+  width: 36rpx;
+  height: 36rpx;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.setting-toggle.active .toggle-dot {
+  transform: translateX(36rpx);
+}
+
+/* 菜单列表 */
+.menu-section {
+  background-color: white;
+  margin-bottom: 20rpx;
+}
+
+.menu-list {
+  padding: 0 30rpx;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #eee;
+  transition: background-color 0.2s ease;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background-color: #f9f9f9;
+}
+
+.menu-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+}
+
+.menu-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.menu-description {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 版本信息 */
+.version-section {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.version-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.version-date {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 响应式布局 */
+@media (max-width: 750rpx) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15rpx;
+  }
+  
+  .stat-value {
+    font-size: 32rpx;
+  }
+  
+  .setting-item,
+  .menu-item {
+    padding: 20rpx 0;
+  }
+  
+  .setting-icon,
+  .menu-icon {
+    font-size: 32rpx;
+  }
+  
+  .setting-name,
+  .menu-name {
+    font-size: 26rpx;
+  }
+  
+  .setting-description,
+  .menu-description {
+    font-size: 20rpx;
+  }
+}

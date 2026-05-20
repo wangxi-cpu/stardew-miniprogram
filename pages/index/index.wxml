@@ -1,0 +1,77 @@
+<!--
+  星露农场 - 主页
+-->
+
+<view class="index-container">
+  <!-- 背景 -->
+  <view class="background">
+    <view class="sky"></view>
+    <view class="ground"></view>
+    <view class="clouds">
+      <view class="cloud cloud-1"></view>
+      <view class="cloud cloud-2"></view>
+      <view class="cloud cloud-3"></view>
+    </view>
+  </view>
+
+  <!-- 游戏标题 -->
+  <view class="title-container">
+    <view class="game-title {{titleAnimation}}">
+      <text class="title-text">星露农场</text>
+      <text class="subtitle-text">Stardew Farm</text>
+    </view>
+    
+    <view class="version-text">
+      <text>v{{gameVersion}}</text>
+    </view>
+  </view>
+
+  <!-- 玩家信息 -->
+  <view class="player-info">
+    <view class="info-item" bindtap="inputPlayerName">
+      <text class="info-label">农场主:</text>
+      <text class="info-value">{{playerName}}</text>
+      <text class="edit-icon">✏️</text>
+    </view>
+    
+    <view class="info-item" bindtap="inputFarmName">
+      <text class="info-label">农场名:</text>
+      <text class="info-value">{{farmName}}</text>
+      <text class="edit-icon">✏️</text>
+    </view>
+  </view>
+
+  <!-- 菜单按钮 -->
+  <view class="menu-container">
+    <view 
+      wx:for="{{menuItems}}" 
+      wx:key="id"
+      class="menu-item"
+      data-id="{{item.id}}"
+      bindtap="handleMenuTap"
+    >
+      <image class="menu-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <view class="menu-text">
+        <text class="menu-name">{{item.name}}</text>
+        <text class="menu-description">{{item.description}}</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text class="footer-text">像素风格农场经营游戏</text>
+    <text class="footer-text">灵感来源于星露谷物语</text>
+  </view>
+
+  <!-- 装饰元素 -->
+  <view class="decorations">
+    <view class="tree tree-1">🌳</view>
+    <view class="tree tree-2">🌲</view>
+    <view class="flower flower-1">🌸</view>
+    <view class="flower flower-2">🌼</view>
+    <view class="animal animal-1">🐔</view>
+    <view class="animal animal-2">🐄</view>
+  </view>
+</view>

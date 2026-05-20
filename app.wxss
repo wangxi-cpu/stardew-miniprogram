@@ -1,0 +1,319 @@
+/**
+ * 星露农场 - 全局样式
+ */
+
+/* 基础样式 */
+page {
+  font-family: 'Courier New', monospace;
+  background-color: #87CEEB;
+  color: #2c3e50;
+}
+
+/* 像素风格字体 */
+.pixel-text {
+  font-family: 'Courier New', monospace;
+  text-shadow: 1px 1px 0px #000;
+}
+
+/* 游戏容器 */
+.game-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #87CEEB 0%, #98FB98 100%);
+}
+
+/* 状态栏 */
+.status-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  font-size: 24rpx;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.status-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 游戏画布 */
+.game-canvas {
+  flex: 1;
+  width: 100%;
+  background-color: #90EE90;
+}
+
+/* 工具栏 */
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 20rpx;
+  background-color: #34495e;
+  border-top: 4rpx solid #2c3e50;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  background-color: #e74c3c;
+  color: white;
+  border-radius: 10rpx;
+  font-size: 20rpx;
+  border: none;
+}
+
+.tool-btn.active {
+  background-color: #f39c12;
+  transform: scale(1.1);
+}
+
+.tool-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 菜单栏 */
+.menu-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 15rpx;
+  background-color: #2c3e50;
+  border-top: 4rpx solid #34495e;
+}
+
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx;
+  background: none;
+  color: #ecf0f1;
+  font-size: 20rpx;
+  border: none;
+}
+
+.menu-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 面板样式 */
+.panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #34495e;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  z-index: 1000;
+  min-width: 600rpx;
+  min-height: 400rpx;
+  border: 4rpx solid #2c3e50;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 2rpx solid #7f8c8d;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ecf0f1;
+}
+
+.panel-close {
+  width: 48rpx;
+  height: 48rpx;
+  background-color: #e74c3c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+  border: none;
+}
+
+/* 物品格子 */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15rpx;
+  padding: 15rpx;
+}
+
+.item-slot {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #2c3e50;
+  border: 2rpx solid #7f8c8d;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.item-slot.selected {
+  border-color: #f39c12;
+  background-color: #34495e;
+}
+
+.item-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.item-count {
+  position: absolute;
+  bottom: 2rpx;
+  right: 4rpx;
+  font-size: 16rpx;
+  color: #ecf0f1;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 2rpx 6rpx;
+  border-radius: 4rpx;
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 15rpx 30rpx;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: #3498db;
+  color: white;
+}
+
+.btn-success {
+  background-color: #27ae60;
+  color: white;
+}
+
+.btn-warning {
+  background-color: #f39c12;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 100%;
+  height: 20rpx;
+  background-color: #2c3e50;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #27ae60;
+  transition: width 0.3s ease;
+}
+
+/* 通知样式 */
+.notification {
+  position: fixed;
+  top: 100rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #3498db;
+  color: white;
+  padding: 15rpx 30rpx;
+  border-radius: 10rpx;
+  z-index: 2000;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-50%) translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 对话框 */
+.dialog {
+  position: fixed;
+  bottom: 200rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #34495e;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  min-width: 600rpx;
+  border: 4rpx solid #2c3e50;
+  z-index: 1000;
+}
+
+.dialog-text {
+  font-size: 28rpx;
+  color: #ecf0f1;
+  line-height: 1.5;
+}
+
+.dialog-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+  margin-top: 20rpx;
+}
+
+/* 隐藏元素 */
+.hidden {
+  display: none;
+}
+
+/* 响应式布局 */
+@media (max-width: 750rpx) {
+  .item-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .status-bar {
+    font-size: 20rpx;
+  }
+  
+  .toolbar {
+    gap: 15rpx;
+  }
+  
+  .tool-btn {
+    padding: 8rpx 15rpx;
+    font-size: 18rpx;
+  }
+}

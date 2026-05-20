@@ -1,0 +1,462 @@
+{
+  "crops": {
+    "parsnip": {
+      "id": "parsnip",
+      "name": "防风草",
+      "seedId": "parsnip_seeds",
+      "seedName": "防风草种子",
+      "seedCost": 20,
+      "sellPrice": 35,
+      "growthTime": 4,
+      "seasons": ["spring"],
+      "waterNeeds": 1,
+      "description": "春季基础作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#F5DEB3",
+        "mature": "#DEB887"
+      }
+    },
+    "potato": {
+      "id": "potato",
+      "name": "土豆",
+      "seedId": "potato_seeds",
+      "seedName": "土豆种子",
+      "seedCost": 50,
+      "sellPrice": 80,
+      "growthTime": 6,
+      "seasons": ["spring"],
+      "waterNeeds": 1,
+      "description": "春季高产作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#D2B48C",
+        "mature": "#A0522D"
+      }
+    },
+    "strawberry": {
+      "id": "strawberry",
+      "name": "草莓",
+      "seedId": "strawberry_seeds",
+      "seedName": "草莓种子",
+      "seedCost": 100,
+      "sellPrice": 120,
+      "growthTime": 8,
+      "seasons": ["spring"],
+      "waterNeeds": 1,
+      "description": "春季稀有作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#FF6B6B",
+        "mature": "#FF0000"
+      }
+    },
+    "tomato": {
+      "id": "tomato",
+      "name": "番茄",
+      "seedId": "tomato_seeds",
+      "seedName": "番茄种子",
+      "seedCost": 50,
+      "sellPrice": 60,
+      "growthTime": 11,
+      "seasons": ["summer"],
+      "waterNeeds": 1,
+      "description": "夏季基础作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#FF4500",
+        "mature": "#FF0000"
+      }
+    },
+    "blueberry": {
+      "id": "blueberry",
+      "name": "蓝莓",
+      "seedId": "blueberry_seeds",
+      "seedName": "蓝莓种子",
+      "seedCost": 80,
+      "sellPrice": 50,
+      "growthTime": 13,
+      "seasons": ["summer"],
+      "waterNeeds": 1,
+      "description": "夏季高产作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#4169E1",
+        "mature": "#0000CD"
+      }
+    },
+    "melon": {
+      "id": "melon",
+      "name": "西瓜",
+      "seedId": "melon_seeds",
+      "seedName": "西瓜种子",
+      "seedCost": 200,
+      "sellPrice": 250,
+      "growthTime": 12,
+      "seasons": ["summer"],
+      "waterNeeds": 2,
+      "description": "夏季稀有作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#32CD32",
+        "mature": "#006400"
+      }
+    },
+    "pumpkin": {
+      "id": "pumpkin",
+      "name": "南瓜",
+      "seedId": "pumpkin_seeds",
+      "seedName": "南瓜种子",
+      "seedCost": 100,
+      "sellPrice": 320,
+      "growthTime": 13,
+      "seasons": ["autumn"],
+      "waterNeeds": 1,
+      "description": "秋季高价值作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#FF8C00",
+        "mature": "#FF6347"
+      }
+    },
+    "cranberry": {
+      "id": "cranberry",
+      "name": "蔓越莓",
+      "seedId": "cranberry_seeds",
+      "seedName": "蔓越莓种子",
+      "seedCost": 240,
+      "sellPrice": 75,
+      "growthTime": 7,
+      "seasons": ["autumn"],
+      "waterNeeds": 1,
+      "description": "秋季高产作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#DC143C",
+        "mature": "#8B0000"
+      }
+    },
+    "grape": {
+      "id": "grape",
+      "name": "葡萄",
+      "seedId": "grape_seeds",
+      "seedName": "葡萄种子",
+      "seedCost": 60,
+      "sellPrice": 80,
+      "growthTime": 10,
+      "seasons": ["autumn"],
+      "waterNeeds": 1,
+      "description": "秋季基础作物",
+      "stages": ["种子", "发芽", "生长", "成熟"],
+      "colors": {
+        "stem": "#228B22",
+        "head": "#8B008B",
+        "mature": "#4B0082"
+      }
+    }
+  },
+  "seeds": {
+    "parsnip_seeds": {
+      "id": "parsnip_seeds",
+      "name": "防风草种子",
+      "cost": 20,
+      "cropId": "parsnip",
+      "description": "春季基础种子"
+    },
+    "potato_seeds": {
+      "id": "potato_seeds",
+      "name": "土豆种子",
+      "cost": 50,
+      "cropId": "potato",
+      "description": "春季高产种子"
+    },
+    "strawberry_seeds": {
+      "id": "strawberry_seeds",
+      "name": "草莓种子",
+      "cost": 100,
+      "cropId": "strawberry",
+      "description": "春季稀有种子"
+    },
+    "tomato_seeds": {
+      "id": "tomato_seeds",
+      "name": "番茄种子",
+      "cost": 50,
+      "cropId": "tomato",
+      "description": "夏季基础种子"
+    },
+    "blueberry_seeds": {
+      "id": "blueberry_seeds",
+      "name": "蓝莓种子",
+      "cost": 80,
+      "cropId": "blueberry",
+      "description": "夏季高产种子"
+    },
+    "melon_seeds": {
+      "id": "melon_seeds",
+      "name": "西瓜种子",
+      "cost": 200,
+      "cropId": "melon",
+      "description": "夏季稀有种子"
+    },
+    "pumpkin_seeds": {
+      "id": "pumpkin_seeds",
+      "name": "南瓜种子",
+      "cost": 100,
+      "cropId": "pumpkin",
+      "description": "秋季高价值种子"
+    },
+    "cranberry_seeds": {
+      "id": "cranberry_seeds",
+      "name": "蔓越莓种子",
+      "cost": 240,
+      "cropId": "cranberry",
+      "description": "秋季高产种子"
+    },
+    "grape_seeds": {
+      "id": "grape_seeds",
+      "name": "葡萄种子",
+      "cost": 60,
+      "cropId": "grape",
+      "description": "秋季基础种子"
+    }
+  },
+  "seasons": {
+    "spring": {
+      "name": "春季",
+      "icon": "🌸",
+      "days": 28,
+      "weather": {
+        "sunny": 0.4,
+        "cloudy": 0.3,
+        "rainy": 0.25,
+        "stormy": 0.05
+      },
+      "crops": ["parsnip", "potato", "strawberry"],
+      "events": ["花舞节"]
+    },
+    "summer": {
+      "name": "夏季",
+      "icon": "☀️",
+      "days": 28,
+      "weather": {
+        "sunny": 0.5,
+        "cloudy": 0.2,
+        "rainy": 0.2,
+        "stormy": 0.1
+      },
+      "crops": ["tomato", "blueberry", "melon"],
+      "events": ["月光水母"]
+    },
+    "autumn": {
+      "name": "秋季",
+      "icon": "🍂",
+      "days": 28,
+      "weather": {
+        "sunny": 0.3,
+        "cloudy": 0.35,
+        "rainy": 0.3,
+        "stormy": 0.05
+      },
+      "crops": ["pumpkin", "cranberry", "grape"],
+      "events": ["星露谷博览会"]
+    },
+    "winter": {
+      "name": "冬季",
+      "icon": "❄️",
+      "days": 28,
+      "weather": {
+        "sunny": 0.2,
+        "cloudy": 0.3,
+        "rainy": 0.1,
+        "snowy": 0.4
+      },
+      "crops": [],
+      "events": ["冬日星辰"]
+    }
+  },
+  "weather": {
+    "sunny": {
+      "name": "晴天",
+      "icon": "☀️",
+      "effects": {
+        "growth": 1.0,
+        "water": 1.0
+      }
+    },
+    "cloudy": {
+      "name": "多云",
+      "icon": "☁️",
+      "effects": {
+        "growth": 1.0,
+        "water": 0.8
+      }
+    },
+    "rainy": {
+      "name": "雨天",
+      "icon": "🌧️",
+      "effects": {
+        "growth": 1.1,
+        "water": 0.0
+      }
+    },
+    "stormy": {
+      "name": "雷雨",
+      "icon": "⛈️",
+      "effects": {
+        "growth": 0.8,
+        "water": 0.0
+      }
+    },
+    "snowy": {
+      "name": "下雪",
+      "icon": "❄️",
+      "effects": {
+        "growth": 0.5,
+        "water": 0.5
+      }
+    }
+  },
+  "tools": {
+    "hoe": {
+      "id": "hoe",
+      "name": "锄头",
+      "icon": "⛏️",
+      "description": "翻松土地，准备种植",
+      "energy": 2
+    },
+    "watering_can": {
+      "id": "watering_can",
+      "name": "水壶",
+      "icon": "💧",
+      "description": "为作物浇水",
+      "energy": 1
+    },
+    "axe": {
+      "id": "axe",
+      "name": "斧头",
+      "icon": "🪓",
+      "description": "砍伐树木",
+      "energy": 3
+    },
+    "pickaxe": {
+      "id": "pickaxe",
+      "name": "镐子",
+      "icon": "⛏️",
+      "description": "挖掘矿石",
+      "energy": 3
+    },
+    "fishing_rod": {
+      "id": "fishing_rod",
+      "name": "钓竿",
+      "icon": "🎣",
+      "description": "钓鱼",
+      "energy": 2
+    }
+  },
+  "villagers": [
+    {
+      "id": "abigail",
+      "name": "阿比盖尔",
+      "location": "皮埃尔的杂货店",
+      "likedGifts": ["南瓜", "紫水晶", "巧克力蛋糕"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "皮埃尔和卡罗琳的女儿，喜欢冒险和探索"
+    },
+    {
+      "id": "sebastian",
+      "name": "塞巴斯蒂安",
+      "location": "罗宾的木匠店",
+      "likedGifts": ["南瓜汤", "虚空蛋", "青蛙"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "罗宾的儿子，程序员，喜欢独处"
+    },
+    {
+      "id": "maru",
+      "name": "玛鲁",
+      "location": "山上的医院",
+      "likedGifts": ["钻石", "金锭", "草莓"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "哈维的助手，发明家，聪明伶俐"
+    },
+    {
+      "id": "penny",
+      "name": "潘妮",
+      "location": "河边的拖车",
+      "likedGifts": ["钻石", "翡翠", "罂粟"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "潘姆的女儿，温柔善良，喜欢读书"
+    },
+    {
+      "id": "leah",
+      "name": "莉亚",
+      "location": "莉亚的小屋",
+      "likedGifts": ["沙拉", "蔬菜杂烩酒", "山羊奶酪"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "艺术家，住在森林里的小屋"
+    },
+    {
+      "id": "haley",
+      "name": "海莉",
+      "location": "镇中心",
+      "likedGifts": ["向日葵", "椰子", "水果沙拉"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "时尚摄影师，喜欢拍照和购物"
+    },
+    {
+      "id": "alex",
+      "name": "亚历克斯",
+      "location": "河边的狗窝",
+      "likedGifts": ["完美早餐", "鲑鱼晚餐", "鸡蛋"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "运动员，梦想成为职业运动员"
+    },
+    {
+      "id": "elliott",
+      "name": "艾利欧特",
+      "location": "海边的小屋",
+      "likedGifts": ["石榴", "鸭毛", "龙虾"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "作家，住在海边的小屋"
+    },
+    {
+      "id": "harvey",
+      "name": "哈维",
+      "location": "山上的医院",
+      "likedGifts": ["咖啡", "松露油", "腌菜"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "小镇医生，温和有礼"
+    },
+    {
+      "id": "sam",
+      "name": "山姆",
+      "location": "镇中心",
+      "likedGifts": ["披萨", "仙人掌果", "枫糖棒"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "音乐家，喜欢弹吉他"
+    },
+    {
+      "id": "shane",
+      "name": "谢恩",
+      "location": "玛妮的牧场",
+      "likedGifts": ["啤酒", "辣椒", "披萨"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "牧场工人，喜欢喝酒"
+    },
+    {
+      "id": "emily",
+      "name": "艾米丽",
+      "location": "星之果实餐吧",
+      "likedGifts": ["翡翠", "布料", "毛料"],
+      "dislikedGifts": ["粘土", "石头"],
+      "description": "裁缝，喜欢缝纫和冥想"
+    }
+  ]
+}

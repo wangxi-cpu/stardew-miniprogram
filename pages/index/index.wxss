@@ -1,0 +1,427 @@
+/**
+ * 星露农场 - 主页样式
+ */
+
+.index-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景 */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.sky {
+  height: 60%;
+  background: linear-gradient(180deg, #87CEEB 0%, #98D8E8 100%);
+}
+
+.ground {
+  height: 40%;
+  background: linear-gradient(180deg, #90EE90 0%, #7CCD7C 100%);
+  position: relative;
+}
+
+.ground::before {
+  content: '';
+  position: absolute;
+  top: -20rpx;
+  left: 0;
+  width: 100%;
+  height: 40rpx;
+  background: linear-gradient(180deg, transparent 0%, #90EE90 100%);
+}
+
+/* 云朵 */
+.clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: float 20s infinite linear;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 120rpx;
+  height: 60rpx;
+  top: 10%;
+  left: -120rpx;
+  animation-duration: 25s;
+}
+
+.cloud-1::before {
+  width: 80rpx;
+  height: 80rpx;
+  top: -40rpx;
+  left: 20rpx;
+}
+
+.cloud-1::after {
+  width: 60rpx;
+  height: 60rpx;
+  top: -30rpx;
+  right: 20rpx;
+}
+
+.cloud-2 {
+  width: 100rpx;
+  height: 50rpx;
+  top: 20%;
+  left: -100rpx;
+  animation-duration: 30s;
+  animation-delay: -10s;
+}
+
+.cloud-2::before {
+  width: 70rpx;
+  height: 70rpx;
+  top: -35rpx;
+  left: 15rpx;
+}
+
+.cloud-2::after {
+  width: 50rpx;
+  height: 50rpx;
+  top: -25rpx;
+  right: 15rpx;
+}
+
+.cloud-3 {
+  width: 80rpx;
+  height: 40rpx;
+  top: 15%;
+  left: -80rpx;
+  animation-duration: 35s;
+  animation-delay: -20s;
+}
+
+.cloud-3::before {
+  width: 60rpx;
+  height: 60rpx;
+  top: -30rpx;
+  left: 10rpx;
+}
+
+.cloud-3::after {
+  width: 40rpx;
+  height: 40rpx;
+  top: -20rpx;
+  right: 10rpx;
+}
+
+@keyframes float {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 200rpx));
+  }
+}
+
+/* 标题 */
+.title-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding-top: 15vh;
+  padding-bottom: 5vh;
+}
+
+.game-title {
+  display: inline-block;
+  animation: bounce 2s infinite;
+}
+
+.title-text {
+  display: block;
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 
+    3rpx 3rpx 0rpx #B8860B,
+    -1rpx -1rpx 0rpx #B8860B,
+    1rpx -1rpx 0rpx #B8860B,
+    -1rpx 1rpx 0rpx #B8860B;
+  font-family: 'Courier New', monospace;
+}
+
+.subtitle-text {
+  display: block;
+  font-size: 36rpx;
+  color: #8B6914;
+  margin-top: 10rpx;
+  font-family: 'Courier New', monospace;
+}
+
+.version-text {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10rpx);
+  }
+}
+
+/* 玩家信息 */
+.player-info {
+  position: relative;
+  z-index: 10;
+  margin: 0 40rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 120rpx;
+}
+
+.info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.edit-icon {
+  font-size: 28rpx;
+  margin-left: 10rpx;
+}
+
+/* 菜单容器 */
+.menu-container {
+  position: relative;
+  z-index: 10;
+  margin: 30rpx 40rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 25rpx;
+}
+
+.menu-text {
+  flex: 1;
+}
+
+.menu-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.menu-description {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 底部信息 */
+.footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40rpx;
+  margin-top: 20rpx;
+}
+
+.footer-text {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+/* 装饰元素 */
+.decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tree {
+  position: absolute;
+  font-size: 60rpx;
+  animation: sway 3s infinite ease-in-out;
+}
+
+.tree-1 {
+  bottom: 30%;
+  left: 10%;
+}
+
+.tree-2 {
+  bottom: 25%;
+  right: 15%;
+  animation-delay: -1.5s;
+}
+
+.flower {
+  position: absolute;
+  font-size: 40rpx;
+  animation: bloom 2s infinite ease-in-out;
+}
+
+.flower-1 {
+  bottom: 35%;
+  left: 25%;
+}
+
+.flower-2 {
+  bottom: 30%;
+  right: 25%;
+  animation-delay: -1s;
+}
+
+.animal {
+  position: absolute;
+  font-size: 50rpx;
+  animation: walk 4s infinite ease-in-out;
+}
+
+.animal-1 {
+  bottom: 20%;
+  left: 30%;
+}
+
+.animal-2 {
+  bottom: 18%;
+  right: 30%;
+  animation-delay: -2s;
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes bloom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes walk {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20rpx);
+  }
+}
+
+/* 响应式布局 */
+@media (max-width: 750rpx) {
+  .title-text {
+    font-size: 56rpx;
+  }
+  
+  .subtitle-text {
+    font-size: 28rpx;
+  }
+  
+  .player-info {
+    margin: 0 30rpx;
+    padding: 20rpx;
+  }
+  
+  .menu-container {
+    margin: 20rpx 30rpx;
+  }
+  
+  .menu-item {
+    padding: 20rpx;
+  }
+  
+  .menu-icon {
+    width: 60rpx;
+    height: 60rpx;
+  }
+  
+  .menu-name {
+    font-size: 28rpx;
+  }
+  
+  .menu-description {
+    font-size: 20rpx;
+  }
+}

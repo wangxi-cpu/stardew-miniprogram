@@ -1,0 +1,130 @@
+<!--
+  星露农场 - 游戏主页面
+-->
+
+<view class="game-container">
+  <!-- 状态栏 -->
+  <view class="status-bar">
+    <view class="status-item">
+      <image class="status-icon" src="/assets/images/icons/gold.png" mode="aspectFit"></image>
+      <text class="pixel-text">{{playerGold}}g</text>
+    </view>
+    
+    <view class="status-item">
+      <image class="status-icon" src="/assets/images/icons/energy.png" mode="aspectFit"></image>
+      <text class="pixel-text">{{playerEnergy}}/{{playerMaxEnergy}}</text>
+    </view>
+    
+    <view class="status-item">
+      <text class="pixel-text">{{gameSeason}} {{gameDay}}日</text>
+    </view>
+    
+    <view class="status-item">
+      <text class="pixel-text">{{gameWeatherIcon}} {{gameWeather}}</text>
+    </view>
+    
+    <view class="status-item">
+      <text class="pixel-text">{{gameTime}}</text>
+    </view>
+  </view>
+
+  <!-- 游戏画布 -->
+  <canvas 
+    id="gameCanvas" 
+    class="game-canvas"
+    type="2d"
+    bindtouchstart="handleCanvasTouch"
+  ></canvas>
+
+  <!-- 工具栏 -->
+  <view class="toolbar">
+    <view 
+      wx:for="{{tools}}" 
+      wx:key="id"
+      class="tool-btn {{currentTool === item.id ? 'active' : ''}}"
+      data-tool="{{item.id}}"
+      bindtap="selectTool"
+    >
+      <image class="tool-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <text class="tool-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 菜单栏 -->
+  <view class="menu-bar">
+    <button class="menu-btn" bindtap="showInventory">
+      <image class="menu-icon" src="/assets/images/icons/bag.png" mode="aspectFit"></image>
+      <text>背包</text>
+    </button>
+    
+    <button class="menu-btn" bindtap="showShop">
+      <image class="menu-icon" src="/assets/images/icons/shop.png" mode="aspectFit"></image>
+      <text>商店</text>
+    </button>
+    
+    <button class="menu-btn" bindtap="showVillagers">
+      <image class="menu-icon" src="/assets/images/icons/people.png" mode="aspectFit"></image>
+      <text>村民</text>
+    </button>
+    
+    <button class="menu-btn" bindtap="saveGame">
+      <image class="menu-icon" src="/assets/images/icons/save.png" mode="aspectFit"></image>
+      <text>保存</text>
+    </button>
+    
+    <button class="menu-btn" bindtap="goToSettings">
+      <image class="menu-icon" src="/assets/images/icons/settings.png" mode="aspectFit"></image>
+      <text>设置</text>
+    </button>
+  </view>
+
+  <!-- 背包面板 -->
+  <view class="panel {{showInventory ? '' : 'hidden'}}">
+    <view class="panel-header">
+      <text class="panel-title">背包</text>
+      <button class="panel-close" bindtap="hideInventory">×</button>
+    </view>
+    
+    <view class="item-grid">
+      <view class="item-slot" wx:for="{{36}}" wx:key="index">
+        <!-- 物品显示 -->
+      </view>
+    </view>
+  </view>
+
+  <!-- 商店面板 -->
+  <view class="panel {{showShop ? '' : 'hidden'}}">
+    <view class="panel-header">
+      <text class="panel-title">商店</text>
+      <button class="panel-close" bindtap="hideShop">×</button>
+    </view>
+    
+    <view class="shop-content">
+      <view class="shop-category">
+        <text class="category-title">种子</text>
+        <view class="shop-items">
+          <!-- 种子列表 -->
+        </view>
+      </view>
+      
+      <view class="shop-category">
+        <text class="category-title">工具</text>
+        <view class="shop-items">
+          <!-- 工具列表 -->
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 村民面板 -->
+  <view class="panel {{showVillagers ? '' : 'hidden'}}">
+    <view class="panel-header">
+      <text class="panel-title">村民</text>
+      <button class="panel-close" bindtap="hideVillagers">×</button>
+    </view>
+    
+    <view class="villagers-list">
+      <!-- 村民列表 -->
+    </view>
+  </view>
+</view>

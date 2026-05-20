@@ -1,0 +1,114 @@
+<!--
+  星露农场 - 背包页面
+-->
+
+<view class="inventory-container">
+  <!-- 顶部栏 -->
+  <view class="header">
+    <text class="header-title">背包</text>
+    <button class="sort-btn" bindtap="sortInventory">
+      <text>排序</text>
+    </button>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-tabs">
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="id"
+      class="category-tab {{currentCategory === item.id ? 'active' : ''}}"
+      data-category="{{item.id}}"
+      bindtap="switchCategory"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 物品格子 -->
+  <view class="inventory-grid">
+    <view 
+      wx:for="{{inventory}}" 
+      wx:key="index"
+      class="item-slot {{selectedSlot === index ? 'selected' : ''}} {{item ? 'has-item' : ''}}"
+      data-index="{{index}}"
+      bindtap="selectSlot"
+    >
+      <!-- 物品图标 -->
+      <image 
+        wx:if="{{item}}" 
+        class="item-icon" 
+        src="/assets/images/items/{{item.id}}.png" 
+        mode="aspectFit"
+      ></image>
+      
+      <!-- 物品数量 -->
+      <text wx:if="{{item && item.quantity > 1}}" class="item-count">
+        {{item.quantity}}
+      </text>
+      
+      <!-- 品质标识 -->
+      <view 
+        wx:if="{{item && item.quality && item.quality !== 'normal'}}" 
+        class="quality-badge"
+        style="background-color: {{item.quality === 'iridium' ? '#8B5CF6' : item.quality === 'gold' ? '#FFD700' : '#C0C0C0'}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 物品详情面板 -->
+  <view class="item-detail {{showItemDetail ? 'show' : ''}}" wx:if="{{selectedItem}}">
+    <view class="detail-header">
+      <image 
+        class="detail-icon" 
+        src="/assets/images/items/{{selectedItem.id}}.png" 
+        mode="aspectFit"
+      ></image>
+      <view class="detail-info">
+        <text class="detail-name">{{selectedItem.name}}</text>
+        <text class="detail-type">{{selectedItem.type === 'tool' ? '工具' : selectedItem.type === 'seed' ? '种子' : selectedItem.type === 'crop' ? '作物' : selectedItem.type === 'material' ? '材料' : '食物'}}</text>
+        <text wx:if="{{selectedItem.quality && selectedItem.quality !== 'normal'}}" class="detail-quality">
+          品质: {{selectedItem.quality === 'iridium' ? '铱星' : selectedItem.quality === 'gold' ? '金星' : '银星'}}
+        </text>
+      </view>
+      <button class="close-btn" bindtap="closeItemDetail">×</button>
+    </view>
+    
+    <view class="detail-description">
+      <text>{{selectedItem.description || '暂无描述'}}</text>
+    </view>
+    
+    <view class="detail-stats" wx:if="{{selectedItem.sellPrice || selectedItem.energy}}">
+      <view class="stat-item" wx:if="{{selectedItem.sellPrice}}">
+        <text class="stat-label">售价:</text>
+        <text class="stat-value">{{selectedItem.sellPrice}}g</text>
+      </view>
+      <view class="stat-item" wx:if="{{selectedItem.energy}}">
+        <text class="stat-label">恢复:</text>
+        <text class="stat-value">+{{selectedItem.energy}} 体力</text>
+      </view>
+    </view>
+    
+    <view class="detail-actions">
+      <button 
+        class="action-btn use-btn" 
+        wx:if="{{selectedItem.type === 'food' || selectedItem.type === 'seed'}}"
+        bindtap="useItem"
+      >
+        使用
+      </button>
+      <button 
+        class="action-btn discard-btn"
+        bindtap="discardItem"
+      >
+        丢弃
+      </button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{inventory.length === 0}}">
+    <image class="empty-icon" src="/assets/images/icons/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">背包是空的</text>
+    <text class="empty-hint">去农场收集一些物品吧！</text>
+  </view>
+</view>

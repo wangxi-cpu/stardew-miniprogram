@@ -1,0 +1,87 @@
+<!--
+  星露农场 - 设置页面
+-->
+
+<view class="settings-container">
+  <!-- 顶部栏 -->
+  <view class="header">
+    <text class="header-title">设置</text>
+  </view>
+
+  <!-- 游戏统计 -->
+  <view class="stats-section">
+    <text class="section-title">游戏统计</text>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.daysPlayed}}</text>
+        <text class="stat-label">游戏天数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.cropsHarvested}}</text>
+        <text class="stat-label">收获作物</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.earnings}}</text>
+        <text class="stat-label">总收入</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.fishCaught}}</text>
+        <text class="stat-label">钓到鱼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏设置 -->
+  <view class="settings-section">
+    <text class="section-title">游戏设置</text>
+    <view class="settings-list">
+      <view 
+        wx:for="{{settingItems}}" 
+        wx:key="id"
+        class="setting-item"
+        data-id="{{item.id}}"
+        bindtap="toggleSetting"
+      >
+        <view class="setting-info">
+          <text class="setting-icon">{{item.icon}}</text>
+          <view class="setting-text">
+            <text class="setting-name">{{item.name}}</text>
+            <text class="setting-description">{{item.description}}</text>
+          </view>
+        </view>
+        <view class="setting-toggle {{settings[item.id] ? 'active' : ''}}">
+          <view class="toggle-dot"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单选项 -->
+  <view class="menu-section">
+    <text class="section-title">其他</text>
+    <view class="menu-list">
+      <view 
+        wx:for="{{menuItems}}" 
+        wx:key="id"
+        class="menu-item"
+        data-id="{{item.id}}"
+        bindtap="handleMenuTap"
+      >
+        <view class="menu-info">
+          <text class="menu-icon">{{item.icon}}</text>
+          <view class="menu-text">
+            <text class="menu-name">{{item.name}}</text>
+            <text class="menu-description">{{item.description}}</text>
+          </view>
+        </view>
+        <text class="menu-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-section">
+    <text class="version-text">星露农场 v{{version}}</text>
+    <text class="version-date">构建日期: {{buildDate}}</text>
+  </view>
+</view>

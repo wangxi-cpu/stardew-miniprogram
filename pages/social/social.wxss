@@ -1,0 +1,443 @@
+/**
+ * 星露农场 - 社交页面样式
+ */
+
+.social-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 顶部栏 */
+.header {
+  background-color: #2c3e50;
+  padding: 30rpx;
+  color: white;
+}
+
+.header-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #bdc3c7;
+}
+
+/* 村民列表 */
+.villagers-list {
+  padding: 20rpx;
+}
+
+.villager-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  margin-bottom: 15rpx;
+  background-color: white;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.villager-item:active {
+  transform: scale(0.98);
+}
+
+.villager-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 25rpx;
+  border: 4rpx solid #3498db;
+}
+
+.villager-info {
+  flex: 1;
+}
+
+.villager-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.villager-location {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.hearts-container {
+  display: flex;
+  gap: 4rpx;
+}
+
+.heart {
+  font-size: 24rpx;
+}
+
+.heart.filled {
+  opacity: 1;
+}
+
+.heart.empty {
+  opacity: 0.3;
+}
+
+.villager-arrow {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 村民详情面板 */
+.villager-detail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.villager-detail.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.detail-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.detail-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-top-left-radius: 30rpx;
+  border-top-right-radius: 30rpx;
+  padding: 30rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.villager-detail.show .detail-content {
+  transform: translateY(0);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.detail-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 25rpx;
+  border: 4rpx solid #3498db;
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.detail-location {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+.hearts-bar {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.hearts-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 10rpx;
+}
+
+.close-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+.close-btn::after {
+  border: none;
+}
+
+.detail-description {
+  margin-bottom: 25rpx;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.detail-description text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 15rpx;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 20rpx;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.talk-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.talk-btn::after {
+  border: none;
+}
+
+.gift-btn {
+  background-color: #27ae60;
+  color: white;
+}
+
+.gift-btn::after {
+  border: none;
+}
+
+.info-btn {
+  background-color: #f39c12;
+  color: white;
+}
+
+.info-btn::after {
+  border: none;
+}
+
+/* 送礼面板 */
+.gift-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gift-panel.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gift-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.gift-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-top-left-radius: 30rpx;
+  border-top-right-radius: 30rpx;
+  padding: 30rpx;
+  max-height: 70vh;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gift-panel.show .gift-content {
+  transform: translateY(0);
+}
+
+.gift-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.gift-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+}
+
+.gift-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+}
+
+.gift-item:active {
+  transform: scale(0.95);
+  background-color: #e6f7ff;
+}
+
+.gift-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 10rpx;
+}
+
+.gift-name {
+  font-size: 22rpx;
+  color: #333;
+  text-align: center;
+  margin-bottom: 6rpx;
+}
+
+.gift-count {
+  font-size: 20rpx;
+  color: #666;
+}
+
+.gift-empty {
+  text-align: center;
+  padding: 50rpx;
+  color: #999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 响应式布局 */
+@media (max-width: 750rpx) {
+  .villager-item {
+    padding: 20rpx;
+  }
+  
+  .villager-avatar {
+    width: 80rpx;
+    height: 80rpx;
+    margin-right: 20rpx;
+  }
+  
+  .villager-name {
+    font-size: 28rpx;
+  }
+  
+  .villager-location {
+    font-size: 20rpx;
+  }
+  
+  .heart {
+    font-size: 20rpx;
+  }
+  
+  .detail-avatar {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .detail-name {
+    font-size: 32rpx;
+  }
+  
+  .detail-actions {
+    flex-direction: column;
+  }
+  
+  .gift-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15rpx;
+  }
+}
